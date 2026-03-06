@@ -1,0 +1,92 @@
+---
+servings: 5
+---
+
+==Day 1 (Monday, February 2)==
+
+Dinner:
+- @./Dinners/Roasted Chicken Drumsticks{5%servings}
+- @carrot{5}
+- @bell pepper{3}
+- @zucchini{2}
+
+==Day 2 (Tuesday, February 3)==
+
+Breakfast:
+- @./Breakfast/Shakshuka{5%servings} with @sourdough bread{5%slices}
+- @filter coffee{3%cup} and @tea{2%cup}
+
+Lunch:
+- @./Slowcooker/Slow Cooker Chilli Con Carne{8%servings}
+- @./Salads/Vinegrette{5%servings}
+- @bread{5%slices}
+- @tea{5%cup}
+
+Dinner:
+- @./Salads/Beetroot Salad{5%servings}
+- @./Russian New Year/Shuba{5%servings}
+- @./Russian New Year/Beetroot and Cheese Salad{3%servings}
+
+==Day 3 (Wednesday, February 4)==
+
+Breakfast:
+- @./Breakfast/Easy Pancakes{5%servings} with @maple syrup{5%tbsp}
+- @filter coffee{3%cup} and @tea{2%cup}
+
+Lunch:
+- @./Slowcooker/Slow Cooker Chilli Con Carne{leftover from Day 2}
+- @./Sides/Roasted Sweet Potatoes{5%servings}
+- @tea{5%cup}
+
+Dinner:
+- @./Dinners/Roasted Chicken Drumsticks{10%pieces}
+- @./Salads/Greek Salad{5%servings}
+
+==Day 4 (Thursday, February 5)==
+
+Breakfast:
+- @./Breakfast/Cheese omelette with vegetables{5%servings}
+- @filter coffee{3%cup} and @tea{2%cup}
+
+Lunch:
+- @./Slowcooker/Slow Cooker Lamb Stew{8%servings}
+- @bread{5%slices}
+- @tea{5%cup}
+
+Dinner:
+- @./Dinners/Sicilian-style Scottadito Lamb Chops{10%pieces}
+- @./Salads/Vinegrette{5%servings}
+
+==Day 5 (Friday, February 6)==
+
+Breakfast:
+- @./Breakfast/Shakshuka{5%servings}
+- @sourdough bread{5%slices}
+- @filter coffee{3%cup} and @tea{2%cup}
+
+Lunch:
+- @./Slowcooker/Slow Cooker Lamb Stew{leftover from Day 4}
+- @./Russian New Year/Braised Cabbage{5%servings}
+- @tea{5%cup}
+
+Dinner:
+- @./Slowcooker/Slow Cooker Tuscan Chicken{6%servings}
+- @./Salads/Caprese{5%servings}
+
+== Snacks ==
+
+- @apples{8}
+- @bananas{6}
+- @clementines{8}
+- @mixed nuts{300%g}
+- @cheese{400%g}
+- @hummus{2%tub}
+- @carrot sticks{}
+- @cucumber{}(sliced)
+
+== Batch Prep ==
+
+-- Day 2: Make Chilli Con Carne (8 servings) in slow cooker - leftovers for Day 3 lunch
+-- Day 2: Prepare Russian salads ahead for dinner
+-- Day 4: Make Lamb Stew (8 servings) in slow cooker - leftovers for Day 5 lunch
+-- Day 5: Make Tuscan Chicken in slow cooker - can be eaten for dinner

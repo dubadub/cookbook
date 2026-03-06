@@ -1,0 +1,39 @@
+---
+servings: 7
+date: December 25, 2025
+---
+
+== Main Courses
+
+- @./Christmas Dinner/Turkey{}
+- @./Sides/Roasted Sweet Potatoes{}
+- @./Christmas Dinner/Vegetarian Wellington{}
+
+== Kids
+- @./Sides/Best Roasted Vegetables{}
+- @./Dinners/Roasted Chicken Drumsticks{}
+- @milk
+- @water
+
+== Sides
+
+- @./Russian New Year/Olivier Salad{4}
+- @./Salads/Beetroot Salad{2}
+- @./Sides/Mashed Potatoes{}
+- @./Sides/Best Roasted Vegetables{}
+- @sourdough bread{}
+
+== Sauce
+
+- @./Christmas Dinner/Gravy{}
+- @./Christmas Dinner/Cranberry and port sauce{3}
+
+== Dessert
+
+-- guests brining
+
+== Drinks
+
+- @tea
+- @wine
+- @./Christmas Dinner/Non-alcoholic Christmas Punch{}

@@ -1,0 +1,81 @@
+---
+servings: 2
+---
+
+==Day 1==
+
+Breakfast:
+- @./Breakfast/Irish Breakfast.cook{2}
+- @filter coffee{1%cup} and @tea{1%cup}
+
+Lunch:
+- @./Lunches/Spaghetti Bolognese.cook{2}
+- @parmesan cheese{30%g}(grated)
+- @tea{2%cup}
+
+Dinner:
+- @./Dinners/Greek Chicken Souvlaki Bowl.cook{2}
+- @./Salads/Caprese.cook{2}
+
+==Day 2==
+
+Breakfast:
+- @./Breakfast/Shakshuka.cook{2}
+- @sourdough bread{2%slices}(toasted)
+- @filter coffee{1%cup} and @tea{1%cup}
+
+Lunch:
+- @./Slowcooker/Slow Cooker Chicken Curry.cook{2}
+- @rice{200%g}(boiled, optional for parents - batch cook for easy reheats)
+
+Dinner:
+- @./Traybake/Mediterranean Chicken Traybake.cook{2}
+- @./Salads/Beetroot Salad.cook{2}
+
+==Day 3==
+
+Breakfast:
+- @./Breakfast/Cheese omelette with vegetables.cook{2}
+- @sourdough bread{2%slices}(toasted)
+- @filter coffee{1%cup} and @tea{1%cup}
+
+Lunch:
+- @./Lunches/Slow Cooked Duck.cook{2}
+- @./Salads/Boring.cook{2}
+
+Dinner:
+- @./Dinners/Meatballs.cook{2}
+- @green salad{} with @olive oil{1%tbsp} and @lemon juice{1%tsp}
+- @sour cream{2%tbsp}(for serving)
+
+== Snacks ==
+
+- @kefir{2}
+- @apples{4}
+- @bananas{3}
+- @mixed nuts{150%g}
+- @Parma ham{1%pack}
+- @hummus{1%tub}
+- @carrot sticks{}
+- @cucumber{}(sliced)
+
+== Batch Prep ==
+
+-- Make extra meatballs (Day 3 dinner) - freeze extras for future easy weeknight meals
+-- Make extra Greek chicken (Day 1 dinner) - can reheat for quick lunch
+
+== Household ==
+
+--
+
+== Baby (7 months) ==
+
+-- Day 1: Introduce sweet potato (new mono food)
+   - Steamed and pureed from your dinner vegetables
+   
+-- Day 2: Sweet potato (repeat from Day 1)
+   - As second meal during the day
+   
+-- Day 3: Sweet potato (continue)
+   - Can mix with a small amount of the mild chicken from your lunch (if introducing protein after 3-day rule allows)
+

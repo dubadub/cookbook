@@ -1,0 +1,77 @@
+---
+servings: 5
+start_date: 2026-03-05
+---
+
+== Day 1 (2026-03-07) ==
+
+Breakfast:
+- @./Breakfast/Shakshuka{5%servings}
+- @sourdough bread{5%slices}(toasted)
+- @filter coffee{3%cup} and @tea{2%cup}
+
+Lunch:
+- @./Slowcooker/Slow Cooker Chicken Curry{8%servings}
+- @./Salads/Vinegrette{5%servings}
+- @tea{5%cup}
+
+Dinner:
+- @./Salads/Boring{5%servings}
+
+== Day 2 (2026-03-08) ==
+
+Breakfast:
+- @./Breakfast/Sirniki{5%servings}
+- @sour cream{5%tbsp}
+- @filter coffee{3%cup} and @tea{2%cup}
+
+Lunch:
+- @./Slowcooker/Crockpot Beef Stew{8%servings}
+- @./Salads/Beetroot Salad{5%servings}
+- @tea{5%cup}
+
+Dinner:
+- @./Salads/Caprese{5%servings}
+
+== Day 3 (2026-03-09) ==
+
+Breakfast:
+- @./Breakfast/Draniki{5%servings}
+- @sour cream{5%tbsp}
+- @filter coffee{3%cup} and @tea{2%cup}
+
+Lunch:
+- @./Dinners/Roasted Chicken Drumsticks{5%servings}
+- @./Salads/Vinegrette{5%servings}
+- @tea{5%cup}
+
+Dinner:
+- @./Salads/Chicken Evening Salad{5%servings}
+
+== Snacks ==
+
+- @apples{8}
+- @bananas{6}
+- @clementines{8}
+- @mixed nuts{300%g}
+- @cheese{400%g}
+- @hummus{2%tub}
+- @carrot sticks{}
+- @cucumber{}(sliced)
+
+== Batch Prep ==
+
+- @./Freezable/Uzbek Manty Filling{1}
+
+-- Day 1: Make Chicken Curry (8 servings) in slow cooker - eat for lunch and dinner
+-- Day 2: Make Beef Stew (8 servings) in slow cooker - eat for lunch and dinner
+-- Make manty with existing dough and freeze for future meals
+-- Both slow cooker recipes cook while you manage the household
+
+== Baby (11 months) ==
+
+-- Continue with established foods and introduce table food variations
+-- Offer small portions of family meals (without added salt/spices)
+-- Continue monitoring for any reactions
+
+-
