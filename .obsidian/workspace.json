@@ -11,14 +11,15 @@
             "id": "5d45d8b2544229d8",
             "type": "leaf",
             "state": {
-              "type": "markdown",
+              "type": "cook",
               "state": {
-                "file": "2025-11-08.md",
-                "mode": "source",
-                "source": false
+                "file": "Breakfast/Mexican Style Burrito.cook",
+                "mode": "preview",
+                "scale": 1,
+                "currentStep": -1
               },
-              "icon": "lucide-file",
-              "title": "2025-11-08"
+              "icon": "document-cook",
+              "title": "Mexican Style Burrito"
             }
           }
         ]
@@ -168,6 +169,8 @@
   },
   "active": "5d45d8b2544229d8",
   "lastOpenFiles": [
+    "Breakfast/American Pancakes.cook",
+    "Breakfast/Cheese omelette with vegetables.cook",
     "Untitled.base",
     "2025-11-08.md",
     "config/db/red_onion/shopping.yml",
@@ -177,7 +180,6 @@
     "config/db/soap_bars/shopping.yml",
     "config/db/soap_bars",
     "config/db/minced_meat/shopping.yml",
-    "config/db/minced_meat",
-    "config/db/coconut_milk/shopping.yml"
+    "config/db/minced_meat"
   ]
 }

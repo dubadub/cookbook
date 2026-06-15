@@ -1,0 +1,25 @@
+# {{ metadata.title | default("Untitled Recipe") }}
+
+{% if metadata.servings %}**Serves:** {{ metadata.servings }}{% endif %}
+{% if metadata.tags %}**Tags:** {% for tag in metadata.tags %}`{{ tag }}`{% if not loop.last %} {% endif %}{% endfor %}{% endif %}
+
+## Ingredients
+
+{% for ingredient in ingredients | sort(attribute='name') -%}
+- **{{ ingredient.name | titleize }}**{% if ingredient.quantity %}: {{ ingredient.quantity }}{% endif %}{% if ingredient.note %} _({{ ingredient.note }})_{% endif %}
+{% endfor %}
+{% if cookware %}
+## Cookware
+
+{% for item in cookware -%}
+- {{ item.name | titleize }}
+{% endfor %}
+{% endif %}
+## Method
+
+{% for section in sections -%}
+{% if section.name %}### {{ section.name }}{% endif %}
+{% for step in section -%}
+{{ loop.index }}. {{ step }}
+{% endfor %}
+{% endfor %}

@@ -1,0 +1,22 @@
+{
+  "title": "{{ metadata.title | default("Untitled") | replace('"', '\\"') }}",
+  "servings": "{{ metadata.servings | default("") }}",
+  "tags": [{% for tag in metadata.tags | default([]) %}"{{ tag | replace('"', '\\"') }}"{% if not loop.last %}, {% endif %}{% endfor %}],
+  "scale": {{ scale }},
+  "ingredients": [
+{%- for ingredient in ingredients %}
+    {
+      "name": "{{ ingredient.name | replace('"', '\\"') }}",
+      "quantity": "{{ ingredient.quantity | default("") }}"
+    }{% if not loop.last %},{% endif %}
+{%- endfor %}
+  ],
+  "cookware": [{% for item in cookware %}"{{ item.name | replace('"', '\\"') }}"{% if not loop.last %}, {% endif %}{% endfor %}],
+  "steps": [
+{%- for section in sections %}
+{%- for step in section %}
+    "{{ (step ~ "") | replace('\\', '\\\\') | replace('"', '\\"') | replace('\n', ' ') }}"{% if not loop.last %},{% endif %}
+{%- endfor %}
+{%- endfor %}
+  ]
+}

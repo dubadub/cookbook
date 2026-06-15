@@ -1,0 +1,26 @@
+<div style="max-width: 640px; margin: 0 auto; font-family: -apple-system, sans-serif; border: 1px solid #d8d2c5; border-radius: 12px; padding: 24px; background: #fffdf7;">
+  <h1 style="margin: 0 0 4px 0; font-size: 26px; color: #3a2f1b;">{{ metadata.title | default("Untitled Recipe") }}</h1>
+  {% if metadata.servings %}<p style="margin: 0 0 16px 0; color: #8a7d5f;">Serves {{ metadata.servings }} · scale ×{{ scale }}</p>{% endif %}
+  {% if metadata.description %}<p style="font-style: italic; color: #5d5440;">{{ metadata.description }}</p>{% endif %}
+
+  <h2 style="font-size: 16px; text-transform: uppercase; letter-spacing: 0.08em; color: #a0936f; border-bottom: 1px solid #e8e2d2; padding-bottom: 4px;">Ingredients</h2>
+  <ul style="columns: 2; padding-left: 20px; color: #3a2f1b;">
+  {% for ingredient in ingredients | sort(attribute='name') -%}
+    <li style="margin-bottom: 4px;">{{ ingredient.name | titleize }}{% if ingredient.quantity %} — {{ ingredient.quantity }}{% endif %}</li>
+  {% endfor -%}
+  </ul>
+
+  {% if cookware -%}
+  <h2 style="font-size: 16px; text-transform: uppercase; letter-spacing: 0.08em; color: #a0936f; border-bottom: 1px solid #e8e2d2; padding-bottom: 4px;">Cookware</h2>
+  <p style="color: #3a2f1b;">{% for item in cookware %}{{ item.name | titleize }}{% if not loop.last %} · {% endif %}{% endfor %}</p>
+  {% endif -%}
+
+  <h2 style="font-size: 16px; text-transform: uppercase; letter-spacing: 0.08em; color: #a0936f; border-bottom: 1px solid #e8e2d2; padding-bottom: 4px;">Method</h2>
+  <ol style="padding-left: 20px; color: #3a2f1b; line-height: 1.6;">
+  {% for section in sections -%}
+  {% for step in section -%}
+    <li style="margin-bottom: 8px;">{{ step }}</li>
+  {% endfor -%}
+  {% endfor -%}
+  </ol>
+</div>
