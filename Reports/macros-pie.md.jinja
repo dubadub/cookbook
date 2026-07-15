@@ -30,7 +30,7 @@ _Per-{{ per_label }} values divide the total by {% if is_plan %}{{ day_count }} 
 {% endif %}
 | Macro | Amount (g) |{% if divisor > 1 %} Per {{ per_label }} (g) |{% endif %} Calories |{% if divisor > 1 %} Per {{ per_label }} (kcal) |{% endif %} % of Total | Status |
 |-------|------------|{% if divisor > 1 %}------------|{% endif %}----------|{% if divisor > 1 %}----------|{% endif %}------------|--------|
-| **Protein** | {{ t.protein_g | round(1) }} |{% if divisor > 1 %} {{ (t.protein_g / divisor) | round(1) }} |{% endif %} {{ (t.protein_g * 4) | round }} |{% if divisor > 1 %} {{ (t.protein_g * 4 / divisor) | round }} |{% endif %} **{{ protein_pct }}%** | {% if protein_pct >= 50 %}✅ Target met{% else %}⚠️ Below 50%{% endif %} |
+| **Protein** | {{ t.protein_g | round(1) }} |{% if divisor > 1 %} {{ (t.protein_g / divisor) | round(1) }} |{% endif %} {{ (t.protein_g * 4) | round }} |{% if divisor > 1 %} {{ (t.protein_g * 4 / divisor) | round }} |{% endif %} **{{ protein_pct }}%** | {% if protein_pct >= 35 %}✅ Target met{% else %}⚠️ Below 35%{% endif %} |
 | **Fat** | {{ t.fat_g | round(1) }} |{% if divisor > 1 %} {{ (t.fat_g / divisor) | round(1) }} |{% endif %} {{ (t.fat_g * 9) | round }} |{% if divisor > 1 %} {{ (t.fat_g * 9 / divisor) | round }} |{% endif %} {{ fat_pct }}% | |
 | **Carbohydrates** | {{ t.carb_g | round(1) }} |{% if divisor > 1 %} {{ (t.carb_g / divisor) | round(1) }} |{% endif %} {{ (t.carb_g * 4) | round }} |{% if divisor > 1 %} {{ (t.carb_g * 4 / divisor) | round }} |{% endif %} {{ carb_pct }}% | |
 | **Fiber** | {{ t.fiber_g | round(1) }} |{% if divisor > 1 %} {{ (t.fiber_g / divisor) | round(1) }} |{% endif %} — |{% if divisor > 1 %} — |{% endif %} — | |
@@ -38,5 +38,5 @@ _Per-{{ per_label }} values divide the total by {% if is_plan %}{{ day_count }} 
 | **Total Energy** | |{% if divisor > 1 %} |{% endif %} **{{ t.kcal | round }} kcal** |{% if divisor > 1 %} **{{ (t.kcal / divisor) | round }} kcal** |{% endif %} | |
 
 {% if protein_pct < 35 %}
-> 💪 **Muscle Building Alert:** Protein is at {{ protein_pct }}%. Consider adding more protein-rich ingredients to reach your 50%+ target.
+> 💪 **Muscle Building Alert:** Protein is at {{ protein_pct }}%. Consider adding more protein-rich ingredients to reach your 35%+ target.
 {% endif %}
