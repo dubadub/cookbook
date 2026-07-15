@@ -1,81 +1,73 @@
 ---
-servings: 2
+servings: 3
+description: |
+    3-day plan for family of 3 with light low-carb dinners, slowcooker-friendly main courses, and dishes usable twice.
 ---
 
-==Day 1==
+== Day 1 (2026-04-25) ==
 
-Breakfast:
-- @./Breakfast/Irish Breakfast.cook{2}
-- @filter coffee{1%cup} and @tea{1%cup}
+Breakfast: \
+- @./Breakfast/Oats{3%servings} with @sour cream{3%tbsp} \
+- @filter coffee{2%cup} and @tea{1%cup}
 
-Lunch:
-- @./Lunches/Spaghetti Bolognese.cook{2}
-- @parmesan cheese{30%g}(grated)
-- @tea{2%cup}
+Lunch: \
+- @./Slowcooker/Slow Cooker Chicken Curry{3%servings} with @rice{}(boiled) \
+- @./Salads/Caprese{3%servings} \
+- @tea{3%cup}
 
-Dinner:
-- @./Dinners/Greek Chicken Souvlaki Bowl.cook{2}
-- @./Salads/Caprese.cook{2}
+Dinner: \
+- @./Salads/Boring{3%servings} with @sour cream{3%tbsp}
 
-==Day 2==
+== Day 2 (2026-04-26) ==
 
-Breakfast:
-- @./Breakfast/Shakshuka.cook{2}
-- @sourdough bread{2%slices}(toasted)
-- @filter coffee{1%cup} and @tea{1%cup}
+Breakfast: \
+- @./Breakfast/Shakshuka{3%servings} with @sourdough bread{3%slices}(toasted) \
+- @filter coffee{2%cup} and @tea{1%cup}
 
-Lunch:
-- @./Slowcooker/Slow Cooker Chicken Curry.cook{2}
-- @rice{200%g}(boiled, optional for parents - batch cook for easy reheats)
+Lunch: \
+- @./Slowcooker/Slow Cooker Chicken Curry{3%servings} with @rice{}(boiled) \
+- @./Salads/Caprese{3%servings} \
+- @tea{3%cup}
 
-Dinner:
-- @./Traybake/Mediterranean Chicken Traybake.cook{2}
-- @./Salads/Beetroot Salad.cook{2}
+Dinner: \
+- @./Salads/Shuba{3%servings}
 
-==Day 3==
+== Day 3 (2026-04-27) ==
 
-Breakfast:
-- @./Breakfast/Cheese omelette with vegetables.cook{2}
-- @sourdough bread{2%slices}(toasted)
-- @filter coffee{1%cup} and @tea{1%cup}
+Breakfast: \
+- @./Breakfast/Easy Pancakes{3%servings} with @sour cream{3%tbsp} and @smoked salmon{100%g} \
+- @filter coffee{2%cup} and @tea{1%cup}
 
-Lunch:
-- @./Lunches/Slow Cooked Duck.cook{2}
-- @./Salads/Boring.cook{2}
+Lunch: \
+- @./Slowcooker/Slow-cooker beef stew{3%servings} with @bread{}(for dipping) \
+- @./Salads/Boring{3%servings} \
+- @tea{3%cup}
 
-Dinner:
-- @./Dinners/Meatballs.cook{2}
-- @green salad{} with @olive oil{1%tbsp} and @lemon juice{1%tsp}
-- @sour cream{2%tbsp}(for serving)
+Dinner: \
+- @green salad{} with @olive oil{} and @lemon juice{}
 
 == Snacks ==
 
-- @kefir{2}
-- @apples{4}
-- @bananas{3}
-- @mixed nuts{150%g}
-- @Parma ham{1%pack}
-- @hummus{1%tub}
-- @carrot sticks{}
-- @cucumber{}(sliced)
+- @apples{5} \
+- @bananas{3} \
+- @mixed nuts{150%g} \
+- @cheese{200%g} \
+- @carrot sticks{} \
+- @cucumber{}(sliced) \
+- @kefir{1%l} \
+- @blueberries{} \
+- @natural yogurt{}
 
 == Batch Prep ==
 
--- Make extra meatballs (Day 3 dinner) - freeze extras for future easy weeknight meals
--- Make extra Greek chicken (Day 1 dinner) - can reheat for quick lunch
+> Day 0: Make Chicken Curry (6 servings) in slow cooker for Days 1-2 lunches
 
-== Household ==
+> Day 2 evening: Prepare beef stew for Day 3 lunch
 
---
+== Baby (12 months) ==
 
-== Baby (7 months) ==
+> New mono food (introduce on Day 1, continue for 3 days): @mashed sweet potato{}
 
--- Day 1: Introduce sweet potato (new mono food)
-   - Steamed and pureed from your dinner vegetables
-   
--- Day 2: Sweet potato (repeat from Day 1)
-   - As second meal during the day
-   
--- Day 3: Sweet potato (continue)
-   - Can mix with a small amount of the mild chicken from your lunch (if introducing protein after 3-day rule allows)
+> Previously given foods as second meal: @mashed carrot{} or @pureed apple{}
 
+> Offer soft portions from family meals where suitable - mashed potato from beef stew, very soft vegetables

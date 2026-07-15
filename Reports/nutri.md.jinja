@@ -1,0 +1,171 @@
+{%- set is_plan = plan is defined -%}
+{%- set src_items = plan.all_ingredients if is_plan else ingredients -%}
+{%- set agg = aggregate_nutrition(src_items) -%}
+{%- set t = agg.totals -%}
+{%- set cb = agg.confidence_breakdown -%}
+{%- set day_count = (plan.days | selectattr("date") | list | length) if is_plan else 1 -%}
+{%- set day_count = day_count if day_count > 0 else 1 -%}
+{%- set people = plan.servings if (is_plan and plan.servings) else (metadata.servings | default(1) | int) -%}
+{%- set people = people if people > 0 else 1 -%}
+{%- set per_label = "person/day" if is_plan else "serving" -%}
+{%- set divisor = day_count * people -%}
+{%- macro dv_cells(key, amount) -%}
+{%- set ref = reference_intake(key) -%}
+{%- set pct = dv_percent(key, amount / divisor) -%}
+{{ ref if ref is defined else "—" }} | {% if pct is defined %}{{ pct | round(1) }}%{% else %}—{% endif %}
+{%- endmacro -%}
+# Nutrition Report — {{ metadata.title | default("Meal plan" if is_plan else "Untitled recipe") }}
+
+_Scale: {{ scale | default(1) }} · Resolved {{ t.included_count }} / {{ t.included_count + t.failed_count }} ingredients · Total mass {{ t.mass_g | round(1) }} g · Confidence **{{ t.confidence }}** (mass-weighted: {{ t.confidence_weighted }})_
+{% if is_plan %}
+_Plan: {{ day_count }} day(s) · {{ plan.total_meal_count }} meals · {{ plan.unique_recipe_count }} unique recipes{% if plan.servings %} · serves {{ plan.servings }}{% endif %}{% if plan.start_date %} · {{ plan.start_date }} → {{ plan.end_date }}{% endif %}_
+{% endif %}
+{%- if is_plan and plan.missing_recipes %}
+
+## 🚨 Missing recipes — excluded from all totals
+
+| Recipe | Problem |
+|:---|:---|
+{% for m in plan.missing_recipes -%}
+| **{{ m.name }}** | {{ m.error }} |
+{% endfor %}
+_The numbers below undercount by whatever these recipes contain. Fix the references and re-render._
+{% endif %}
+{%- if is_plan %}
+
+## Plan overview
+
+{% for day in plan.days -%}
+- **{{ day.name | default("(unnamed section)", true) }}**
+{% for meal in day.meals if meal.recipes -%}
+{{ "    - " }}{{ meal.meal_type | default("Meal", true) }}{% if meal.time %} ({{ meal.time }}){% endif %}: {% for r in meal.recipes %}{{ r.name }} ×{{ r.scale }}{% if not loop.last %}, {% endif %}{% endfor %}
+{% endfor -%}
+{% endfor %}
+{% endif %}
+
+## Macros (total)
+
+_DV = daily reference amount (FDA, adult). % DV compares {% if divisor > 1 %}the per-{{ per_label }} share {% if is_plan %}(total ÷ {{ day_count }} day(s) ÷ {{ people }} people){% else %}(total ÷ {{ people }} servings){% endif %}{% else %}the total{% endif %} against it._
+
+| Nutrient | Amount |{% if divisor > 1 %} Per {{ per_label }} |{% endif %} DV | % DV |
+|:---|---:|{% if divisor > 1 %}---:|{% endif %}---:|---:|
+| Energy | {{ t.macros.kcal | round(1) }} kcal |{% if divisor > 1 %} {{ (t.macros.kcal / divisor) | round(1) }} kcal |{% endif %} {{ dv_cells("kcal", t.macros.kcal) }} |
+| Protein | {{ t.macros.protein_g | round(2) }} g |{% if divisor > 1 %} {{ (t.macros.protein_g / divisor) | round(2) }} g |{% endif %} {{ dv_cells("protein_g", t.macros.protein_g) }} |
+| Fat | {{ t.macros.fat_g | round(2) }} g |{% if divisor > 1 %} {{ (t.macros.fat_g / divisor) | round(2) }} g |{% endif %} {{ dv_cells("fat_g", t.macros.fat_g) }} |
+| — of which saturated | {{ t.macros.sat_fat_g | round(2) }} g |{% if divisor > 1 %} {{ (t.macros.sat_fat_g / divisor) | round(2) }} g |{% endif %} {{ dv_cells("sat_fat_g", t.macros.sat_fat_g) }} |
+| Carbohydrate | {{ t.macros.carb_g | round(2) }} g |{% if divisor > 1 %} {{ (t.macros.carb_g / divisor) | round(2) }} g |{% endif %} {{ dv_cells("carb_g", t.macros.carb_g) }} |
+| — of which sugars | {{ t.macros.sugar_g | round(2) }} g |{% if divisor > 1 %} {{ (t.macros.sugar_g / divisor) | round(2) }} g |{% endif %} {{ dv_cells("sugar_g", t.macros.sugar_g) }} |
+| Fibre | {{ t.macros.fiber_g | round(2) }} g |{% if divisor > 1 %} {{ (t.macros.fiber_g / divisor) | round(2) }} g |{% endif %} {{ dv_cells("fiber_g", t.macros.fiber_g) }} |
+
+## Allergens
+
+{% set alg = agg.allergen_summary -%}
+{% if alg -%}
+{% filter trim %}{% include "allergens" %}{% endfilter %}
+{%- endif %}
+
+## Per-ingredient breakdown
+
+| Ingredient | Prep | Amount | Mass (g) | kcal | Protein (g) | Fat (g) | Carb (g) | Fibre (g) | Source | Confidence |
+|:---|:---|---:|---:|---:|---:|---:|---:|---:|:---|:---|
+{% for it in agg.items -%}
+| {{ it.ingredient }} | {{ it.preparation }} | {{ it.amount.value | round(2) }} {{ it.amount.unit }} | {{ it.amount.mass_g | round(1) }} | {{ it.macros.kcal | round(1) }} | {{ it.macros.protein_g | round(2) }} | {{ it.macros.fat_g | round(2) }} | {{ it.macros.carb_g | round(2) }} | {{ it.macros.fiber_g | round(2) }} | {{ it.source }} | {{ it.confidence }} |
+{% endfor %}
+
+## Micronutrients (total)
+
+_Non-zero values only. DV/% DV as in Macros._
+
+| Nutrient | Amount |{% if divisor > 1 %} Per {{ per_label }} |{% endif %} DV | % DV |
+|:---|---:|{% if divisor > 1 %}---:|{% endif %}---:|---:|
+{% for k, v in t.micros | items -%}
+{% if v != 0 -%}
+| {{ k }} | {{ v | round(3) }} |{% if divisor > 1 %} {{ (v / divisor) | round(3) }} |{% endif %} {{ dv_cells(k, v) }} |
+{% endif -%}
+{% endfor %}
+
+## Vitamins (total)
+
+_Non-zero values only. DV/% DV as in Macros._
+
+| Vitamin | Amount |{% if divisor > 1 %} Per {{ per_label }} |{% endif %} DV | % DV |
+|:---|---:|{% if divisor > 1 %}---:|{% endif %}---:|---:|
+{% for k, v in t.vitamins | items -%}
+{% if v != 0 -%}
+| {{ k }} | {{ v | round(3) }} |{% if divisor > 1 %} {{ (v / divisor) | round(3) }} |{% endif %} {{ dv_cells(k, v) }} |
+{% endif -%}
+{% endfor %}
+
+## Confidence
+
+- Overall: **{{ t.confidence }}** · mass-weighted: **{{ t.confidence_weighted }}** · partial result: {{ t.is_partial }}
+- Items — confirmed: {{ cb.confirmed_items }}, partial: {{ cb.partial_items }}, estimated: {{ cb.estimated_items }}
+{% if cb.estimated_share_of_micronutrients is not none -%}
+- Estimated share of micronutrients: {{ (cb.estimated_share_of_micronutrients * 100) | round(1) }}%
+{% endif -%}
+{% if cb.estimated_ingredients -%}
+- Estimated / partial ingredients: {{ cb.estimated_ingredients | join(", ") }}
+{% endif %}
+
+## ⚠️ Warnings
+
+{% set ns = namespace(any=false) -%}
+{% for it in agg.items -%}
+{% for w in it.warnings -%}
+{% set ns.any = true -%}
+- **{{ it.ingredient }}** — `{{ w.code }}`: {{ w.message }}{% if w.details %} _(details: {% for dk, dv in w.details | items %}{{ dk }}={{ dv }}{% if not loop.last %}, {% endif %}{% endfor %})_{% endif %}
+{% endfor -%}
+{% endfor -%}
+{% if not ns.any %}_No warnings — every ingredient resolved cleanly._{% endif %}
+
+## ❌ Unresolved ingredients
+
+{% if agg.failures -%}
+| Ingredient | Code | Reason | Field | Received | Suggestions |
+|---|---|---|---|---|---|
+{% for f in agg.failures -%}
+| {{ f.ingredient }} | `{{ f.error.code }}` | {{ f.error.message }} | {{ f.error.field | default("—") }} | {{ f.error.received | default("—") }} | {{ f.error.suggestions | join("; ") | default("—", true) }} |
+{% endfor -%}
+{% else -%}
+_None — all ingredients resolved._
+{% endif %}
+
+{% if agg.matched_exclusions or agg.unresolved_exclusions -%}
+## Exclusions
+
+{% if agg.matched_exclusions -%}- Matched: {{ agg.matched_exclusions | join(", ") }}
+{% endif -%}
+{% if agg.unresolved_exclusions -%}- Unresolved: {{ agg.unresolved_exclusions | join(", ") }}
+{% endif -%}
+{% endif %}
+
+---
+
+## 🐞 Debug
+
+### Recipe metadata
+{% for k, v in metadata | items -%}
+- `{{ k }}` = {{ v }}
+{% else -%}
+_No metadata._
+{% endfor %}
+
+### Ingredient list ({{ src_items | length }})
+
+| # | Name | Quantity | Unit | Note (prep) |
+|---:|:---|---:|:---|:---|
+{% for ing in src_items -%}
+| {{ loop.index }} | {{ ing.name }} | {{ ing.quantity.value | default("—") if ing.quantity else "—" }} | {{ ing.quantity.unit | default("—") if ing.quantity else "—" }} | {{ ing.note | default("—", true) }} |
+{% endfor %}
+
+### Resolution summary
+- Ingredients parsed: {{ src_items | length }}
+- Resolved (included): {{ t.included_count }}
+- Failed: {{ t.failed_count }}
+- Total resolved mass: {{ t.mass_g | round(2) }} g
+- Partial result: {{ t.is_partial }}
+
+### Per-ingredient source & resolved amount
+{% for it in agg.items -%}
+- **{{ it.ingredient }}** → {{ it.amount.value | round(2) }} {{ it.amount.unit }} = {{ it.amount.mass_g | round(2) }} g · source `{{ it.source }}` · confidence `{{ it.confidence }}` · {{ it.warnings | length }} warning(s)
+{% endfor %}

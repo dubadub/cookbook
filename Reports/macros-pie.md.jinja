@@ -1,0 +1,42 @@
+{%- set is_plan = plan is defined -%}
+{%- set src_items = plan.all_ingredients if is_plan else ingredients -%}
+{%- set day_count = (plan.days | selectattr("date") | list | length) if is_plan else 1 -%}
+{%- set day_count = day_count if day_count > 0 else 1 -%}
+{%- set people = plan.servings if (is_plan and plan.servings) else (metadata.servings | default(1) | int) -%}
+{%- set people = people if people > 0 else 1 -%}
+{%- set per_label = "person/day" if is_plan else "serving" -%}
+{%- set divisor = day_count * people -%}
+# Macros Report — {{ metadata.title | default("Meal plan" if is_plan else "Recipe") }}
+
+{% set t = macros(src_items) -%}
+{% set total_g = t.protein_g + t.fat_g + t.carb_g -%}
+{% set protein_pct = (t.protein_g / total_g * 100) | round(1) if total_g > 0 else 0 -%}
+{% set fat_pct = (t.fat_g / total_g * 100) | round(1) if total_g > 0 else 0 -%}
+{% set carb_pct = (t.carb_g / total_g * 100) | round(1) if total_g > 0 else 0 -%}
+
+## Macronutrient Distribution
+
+```mermaid
+%%{init: {'theme':'base'}}%%
+pie title Macros by weight
+    "Protein {{ protein_pct }}%" : {{ t.protein_g | round(1) }}
+    "Fat {{ fat_pct }}%" : {{ t.fat_g | round(1) }}
+    "Carbs {{ carb_pct }}%" : {{ t.carb_g | round(1) }}
+```
+
+## Detailed Breakdown
+{% if divisor > 1 %}
+_Per-{{ per_label }} values divide the total by {% if is_plan %}{{ day_count }} day(s) × {{ people }} people{% else %}{{ people }} servings{% endif %}._
+{% endif %}
+| Macro | Amount (g) |{% if divisor > 1 %} Per {{ per_label }} (g) |{% endif %} Calories |{% if divisor > 1 %} Per {{ per_label }} (kcal) |{% endif %} % of Total | Status |
+|-------|------------|{% if divisor > 1 %}------------|{% endif %}----------|{% if divisor > 1 %}----------|{% endif %}------------|--------|
+| **Protein** | {{ t.protein_g | round(1) }} |{% if divisor > 1 %} {{ (t.protein_g / divisor) | round(1) }} |{% endif %} {{ (t.protein_g * 4) | round }} |{% if divisor > 1 %} {{ (t.protein_g * 4 / divisor) | round }} |{% endif %} **{{ protein_pct }}%** | {% if protein_pct >= 50 %}✅ Target met{% else %}⚠️ Below 50%{% endif %} |
+| **Fat** | {{ t.fat_g | round(1) }} |{% if divisor > 1 %} {{ (t.fat_g / divisor) | round(1) }} |{% endif %} {{ (t.fat_g * 9) | round }} |{% if divisor > 1 %} {{ (t.fat_g * 9 / divisor) | round }} |{% endif %} {{ fat_pct }}% | |
+| **Carbohydrates** | {{ t.carb_g | round(1) }} |{% if divisor > 1 %} {{ (t.carb_g / divisor) | round(1) }} |{% endif %} {{ (t.carb_g * 4) | round }} |{% if divisor > 1 %} {{ (t.carb_g * 4 / divisor) | round }} |{% endif %} {{ carb_pct }}% | |
+| **Fiber** | {{ t.fiber_g | round(1) }} |{% if divisor > 1 %} {{ (t.fiber_g / divisor) | round(1) }} |{% endif %} — |{% if divisor > 1 %} — |{% endif %} — | |
+| | |{% if divisor > 1 %} |{% endif %} |{% if divisor > 1 %} |{% endif %} | |
+| **Total Energy** | |{% if divisor > 1 %} |{% endif %} **{{ t.kcal | round }} kcal** |{% if divisor > 1 %} **{{ (t.kcal / divisor) | round }} kcal** |{% endif %} | |
+
+{% if protein_pct < 35 %}
+> 💪 **Muscle Building Alert:** Protein is at {{ protein_pct }}%. Consider adding more protein-rich ingredients to reach your 50%+ target.
+{% endif %}

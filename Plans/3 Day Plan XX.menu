@@ -1,0 +1,72 @@
+---
+servings: 3
+days: 3
+description: |
+    3-day meal plan for family of 3. Light low-carb dinners (salads only), easy slowcooker lunches for leftovers, Russian/international breakfast options. Baby-friendly portions noted.
+---
+
+== Day 1 (2026-07-07) ==
+
+Breakfast:
+- @./Breakfast/Irish Breakfast{3%servings}
+
+Lunch:
+- @./Slowcooker/Slow Cooker Tuscan Chicken{3%servings}
+- @rice{}(optional, for carb lovers)
+
+ > here we go
+
+Dinner:
+- @./Salads/Caprese{3%servings}
+
+== Day 2 (2026-07-08) ==
+
+Breakfast:
+- @./Breakfast/Shakshuka{3%servings}
+
+Lunch:
+- @./Slowcooker/Slow Cooker Tuscan Chicken{} (leftover)
+- @bread{}(for dipping)
+
+Dinner:
+- @./Salads/Vinegrette{3%servings}
+
+== Day 3 (2026-07-19) ==
+
+Breakfast:
+- @./Breakfast/Easy Pancakes{3%servings}
+
+Lunch:
+- @./Slowcooker/Slow Cooker Lamb Stew{3%servings}
+
+Dinner:
+- @./Salads/Shuba{3%servings}
+
+== Snacks ==
+
+- @apples{5}
+- @bananas{3}
+- @mixed nuts{150%g}
+- @cheese{200%g}
+- @carrot sticks{}
+- @cucumber{}(sliced)
+- @kefir{1%l}
+- @blueberries{}
+- @natural yogurt{}
+
+== Batch Prep ==
+
+> Day 0: Make Tuscan Chicken in slow cooker (3-4 servings) — prepare in morning, cook 4-6 hours
+
+> Day 1: Prepare Lamb Stew in slow cooker for Day 3 lunch — easy prep, minimal effort
+
+== Baby (April 2025) ==
+
+> Offer soft, mashed portions of family meals
+> Tuscan chicken: shred finely, cool thoroughly, offer without salt
+> Lamb stew: mash vegetables completely, introduce gradually to check digestion
+> Salads: offer very small soft pieces, introduce greens gradually
+> Pancakes: plain pancake pieces, no toppings for now
+
+- @natural yogurt{}
+- @soft fruits{}
