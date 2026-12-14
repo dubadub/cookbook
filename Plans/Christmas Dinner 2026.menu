@@ -1,0 +1,41 @@
+---
+title: Christmas Dinner 2026
+description: Seven of us, two of them kids.
+servings: 7
+tags: [Christmas]
+---
+
+== Christmas Eve (2026-12-24) ==
+
+Make ahead: \
+- @./Christmas Dinner/Cranberry and port sauce{2} \
+- @./Russian New Year/Olivier Salad{} \
+- @./Salads/Beetroot Salad{7%servings}
+
+> Make the Wellington filling today too.
+
+== Christmas Day (2026-12-25) ==
+
+Mains: \
+- @./Christmas Dinner/Turkey{} \
+- @./Christmas Dinner/Vegetarian Wellington{} \
+- @./Sides/Roasted Sweet Potatoes{7%servings}
+
+Kids: \
+- @./Dinners/Roasted Chicken Drumsticks{2%servings} \
+- @milk{500%ml}
+
+Sides: \
+- @./Sides/Mashed Potatoes{7%servings} \
+- @./Sides/Best Roasted Vegetables{7%servings} \
+- @sourdough bread{1%loaf}
+
+Sauces: \
+- @./Christmas Dinner/Gravy{7%servings}
+
+Dessert: guests are bringing it.
+
+Drinks: \
+- @./Christmas Dinner/Non-alcoholic Christmas Punch{7%servings} \
+- @red wine{3%bottles} \
+- @tea
